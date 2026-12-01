@@ -21,6 +21,7 @@ Wästlund's theorems are cited, not reproved: J. Wästlund, *A solution of two-p
 - `wastlund.py`, `test_wastlund.py`: Wästlund's value formula, tested against an exact minimax solver.
 - `whist.cpp`: O(n)-per-deal solver; full enumeration (`exact N`, `part n i K`) and Monte Carlo (`sample n M seed`). Build with `g++ -O3 -fopenmp -std=c++20 whist.cpp -o whist`.
 - `whist_gpu.cu`: CUDA port of `whist.cpp`. Build with `nvcc -O3 -std=c++17 -arch=sm_86 whist_gpu.cu -o whist_gpu`.
+- `dp-solver/`: the dynamic-programming solvers that first computed S̄ₙ up to n = 23 on 8× H200. They don't use Wästlund's formula, so they check `whist.cpp` independently.
 - `cluster/`: SLURM scripts used on Georgia Tech's PACE ICE cluster.
 
 ## Author
