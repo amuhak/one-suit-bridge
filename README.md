@@ -8,7 +8,7 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 |---|---|---|
 | Having the lead never helps and costs at most one trick, in every deal | Proved in Lean (also Kahn–Lagarias–Witsenhausen 1987) | `lean/Whist/LeadLemma.lean` |
 | S̄ₙ = −(fraction of deals where the lead costs a trick) | Proved in Lean | `lean/Whist/Averaging.lean` |
-| Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways | `whist.cpp`, `whist_gpu.cu`, `results/` |
+| Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `whist.cpp`, `whist_gpu.cu`, `results/` |
 | **S̄ₙ → −1/2**, with \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper, given Wästlund's Theorems 8.1 and 9.1 | `proof/limit.md`, `proof/L6.md` |
 | S̄ₙ = −1/2 + 1/(2√(πn)) + O(1/n) | Conjecture; numerics agree to 3 digits | `proof/limit.md` §8–9 |
 

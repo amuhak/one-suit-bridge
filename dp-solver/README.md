@@ -11,7 +11,7 @@ These solvers compute the exact average score by dynamic programming over every 
 | **`canonical_cuda.cu`** | canonical DP on multiple GPUs: 4-bit packed layers striped over NVLink, host-RAM staging at K = 22 | **n = 23** (8× H200, about 8 min) |
 | `cluster_bench_cpu.cpp`, `cluster_tensor_cuda.cu`, `benchmark.cpp` | benchmark harnesses for the stages above | — |
 
-The 4-bit packing stores (leader's tricks − leader's cards in the upper half) + 8. That is safe only while the difference stays within [−8, 7]. The bound was measured, not proved, and the code does not check for overflow. The independent enumeration in `../whist.cpp` and `../whist_gpu.cu` matches this solver's totals exactly for every n ≤ 22. The n = 23 check is in progress (see `../results/`).
+The 4-bit packing stores (leader's tricks − leader's cards in the upper half) + 8. That is safe only while the difference stays within [−8, 7]. The bound was measured, not proved, and the code does not check for overflow. The independent enumeration in `../whist.cpp` and `../whist_gpu.cu` matches this solver's totals exactly for every n ≤ 23 (`../results/`).
 
 Build and run, as on PACE ICE (`Dockerfile`, `build.sbatch`, `run.sbatch`):
 
