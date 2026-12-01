@@ -8,7 +8,7 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 |---|---|---|
 | Having the lead never helps and costs at most one trick, in every deal | Proved in Lean (also Kahn–Lagarias–Witsenhausen 1987) | `lean/Whist/LeadLemma.lean` |
 | S̄ₙ = −(fraction of deals where the lead costs a trick) | Proved in Lean | `lean/Whist/Averaging.lean` |
-| Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `whist.cpp`, `whist_gpu.cu`, `results/` |
+| Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `enumerate/`, `dp-solver/`, `results/` |
 | 𝐇 = Wästlund's H̲, the path encoding, and the decomposition (★) behind the limit proof | Proved in Lean for all n; S̄ₙ = −#{n+H odd}/C(2n,n) assumes Wästlund's theorems, which are checked in Lean for n ≤ 6 | `lean/Whist/{Bridge,Median,Decomposition}.lean` |
 | **S̄ₙ → −1/2**, with \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper, given Wästlund's Theorems 8.1 and 9.1 | `proof/limit.md`, `proof/L6.md` |
 | S̄ₙ = −1/2 + 1/(2√(πn)) + O(1/n) | Conjecture; numerics agree to 3 digits | `proof/limit.md` §8–9 |
@@ -17,13 +17,21 @@ Wästlund's theorems are cited, not reproved: J. Wästlund, *A solution of two-p
 
 ## Layout
 
-- `lean/`: Lean 4 formalization. See `lean/README.md` for the theorem list and the commands to check it.
-- `proof/`: the written proof (`limit.md`, `L6.md`), referee reviews (`review*.md`), and the scripts that check every lemma numerically.
-- `wastlund.py`, `test_wastlund.py`: Wästlund's value formula, tested against an exact minimax solver.
-- `whist.cpp`: O(n)-per-deal solver; full enumeration (`exact N`, `part n i K`) and Monte Carlo (`sample n M seed`). Build with `g++ -O3 -fopenmp -std=c++20 whist.cpp -o whist`.
-- `whist_gpu.cu`: CUDA port of `whist.cpp`. Build with `nvcc -O3 -std=c++17 -arch=sm_86 whist_gpu.cu -o whist_gpu`.
-- `dp-solver/`: the dynamic-programming solvers that first computed S̄ₙ up to n = 23 on 8× H200. They don't use Wästlund's formula, so they check `whist.cpp` independently.
-- `cluster/`: SLURM scripts used on Georgia Tech's PACE ICE cluster.
+| Folder | Contents |
+|---|---|
+| `proof/` | The written proof: `limit.md` (main argument) and `L6.md` (the local-time lemma). Scripts that check each lemma numerically, their output in `data/`, and independent referee reports in `reviews/`. |
+| `lean/` | Lean 4 formalization. `lean/README.md` lists the theorems and how to check them. |
+| `enumerate/` | Exact S̄ₙ by running Wästlund's formula on every deal. `wastlund.py` is the readable reference (tested against brute-force minimax by `test_wastlund.py`); `whist.cpp` (CPU) and `whist_gpu.cu` (CUDA) are the fast versions; `cluster/` has the SLURM scripts used on Georgia Tech's PACE cluster. |
+| `dp-solver/` | The dynamic-programming solvers that first computed S̄ₙ up to n = 23. They don't use Wästlund's formula, so they check `enumerate/` independently. |
+| `results/` | Output of the n ≤ 23 runs. |
+
+Build:
+
+```
+g++ -O3 -fopenmp -std=c++20 enumerate/whist.cpp -o whist        # ./whist exact N | part n i K | sample n M seed
+nvcc -O3 -std=c++17 -arch=sm_86 enumerate/whist_gpu.cu -o whist_gpu
+cd lean && lake exe cache get && lake build
+```
 
 ## Author
 

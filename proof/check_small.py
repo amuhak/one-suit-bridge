@@ -15,7 +15,7 @@ from itertools import combinations
 from math import comb
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "enumerate"))
 from wastlund import compute_H, hands  # noqa: E402
 
 

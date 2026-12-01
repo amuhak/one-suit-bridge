@@ -221,6 +221,6 @@ So the alternation of S̄_n is an O(1/n) effect: (1/2 − P_n)√n differs betwe
 ## Files
 
 - `check_small.py`: exact checks for n ≤ 10. Covers minimax vs Thm 8.1/9.1 for both leads, S̄ = −P, 𝐇 = H̲, exceptions near zero, rotation identities, and (★) in rationals.
-- `mc.cpp` → `mc.exe exact n` / `mc.exe sample n M seed`: all statistics above, using the reference solver logic from `../whist.cpp`.
+- `mc.cpp` → `mc.exe exact n` / `mc.exe sample n M seed`: all statistics above, using the reference solver logic from `../enumerate/whist.cpp`.
 - `fit.py`: the fits in §9.
 - `runs.sh`: reproduces `data/exact.txt` (n ≤ 17, all deals) and `data/sample.txt` (Monte Carlo). Uses 8 threads; each run takes under a minute.

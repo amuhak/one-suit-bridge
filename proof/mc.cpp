@@ -4,7 +4,7 @@
 // Build: g++ -O3 -march=native -fopenmp -std=c++20 mc.cpp -o mc.exe ; run with OMP_NUM_THREADS=8.
 //
 // Per deal X (bridge: rank r -> +1 if East, -1 if West) we record
-//   plain : cost=[n+H odd] (H from Wastlund 8.1/9.1, same code as ../whist.cpp), zero case, exception,
+//   plain : cost=[n+H odd] (H from Wastlund 8.1/9.1, same code as ../enumerate/whist.cpp), zero case, exception,
 //           a=[West has ace], Hb (bridge median level), check Hb == Wastlund H_lo, check exceptions
 //           are near zero, D_Hb, decomposition  1/2-P = E[g]/2 + P(Z, West ace) + P(exc,gen cost)-P(exc,gen no cost)
 //   rot   : rotation averages (exact conditional expectations over the 2n cyclic rotations of X)
@@ -22,7 +22,7 @@
 #include <cmath>
 #include <omp.h>
 
-struct Solver {  // verbatim logic of ../whist.cpp
+struct Solver {  // verbatim logic of ../enumerate/whist.cpp
     int n;
     std::vector<int> e, P, hist;
     int lo_out = 0;

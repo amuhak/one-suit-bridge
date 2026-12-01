@@ -5,7 +5,8 @@
 #SBATCH --array=1-43
 #SBATCH -o logs/%x-%A_%a.out
 # Exact enumeration of all deals for n = 17..23 via Wästlund's formula (whist.cpp).
-# Each array task runs one line of tasks.txt.
+# Each array task runs one line of tasks.txt. Submit from a directory holding the
+# compiled ./whist, tasks.txt and logs/.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 ARGS=$(sed -n "${SLURM_ARRAY_TASK_ID}p" tasks.txt)

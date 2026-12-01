@@ -47,7 +47,7 @@ single-suit whist*, EJC 12 (2005) #R43). West = the leader. All are computable.
 | `WastlundHyp` | Thms 8.1 + 9.1 | `∀ n, ∀ d ∈ deals n, HypAt n d` |
 
 `Int` division by `2` rounds toward `−∞`, so `x / 2 = ⌊x/2⌋` and `(x+1) / 2 = ⌈x/2⌉`.
-`H` agrees with `../wastlund.py` on every deal with `n ≤ 7`.
+`H` agrees with `../enumerate/wastlund.py` on every deal with `n ≤ 7`.
 
 **The bridge** (`Whist/Bridge.lean`; `proof/limit.md` §0, §2). Card `r` is a step `−1` if West
 holds it, `+1` if East does.
