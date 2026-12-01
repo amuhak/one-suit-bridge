@@ -1,0 +1,12 @@
+import Whist.Basic
+import Whist.Deals
+import Whist.MaxMin
+import Whist.LeadLemma
+import Whist.Averaging
+import Whist.Fast
+import Whist.Computations
+import Whist.Wastlund
+import Whist.WastlundCheck
+import Whist.Bridge
+import Whist.Median
+import Whist.Decomposition

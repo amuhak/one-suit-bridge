@@ -1,6 +1,11 @@
 name = "whist"
 defaultTargets = ["Whist", "Blind"]
 
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
 [[lean_lib]]
 name = "Whist"
 moreLeanArgs = ["--threads=8"]
