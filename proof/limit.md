@@ -4,7 +4,7 @@
 
   |S̄_n + 1/2| ≤ 5·E[1/(2D_𝐇 − 1); 𝐇 < M] + 10.5·δ_n + 1/C(2n,n),  with δ_n ≤ (π/2)^{1/4} n^{−1/4} (1 + o(1)),
 
-where D_𝐇 is the local time of the deal's random-walk bridge at its "median level" 𝐇 (defined in §2), and D_𝐇 → ∞ in probability.
+where D_𝐇 is the local time of the deal's random-walk bridge at its "median level" 𝐇 (defined in §2), and D_𝐇 → ∞ in probability (L6.md). L6.md's Corollary C3 makes this |S̄_n + ½| = O(n^{−1/4}).
 
 **Status.**
 
@@ -16,7 +16,7 @@ where D_𝐇 is the local time of the deal's random-walk bridge at its "median l
 | L3 | rotation identity | rigorous, elementary |
 | L4 | generic term ≤ δ_n/2 = O(n^{−1/4}) | rigorous, elementary |
 | L5 | P(zero case or exception) ≤ 5E[1/(2D_𝐇−1)] + 10δ_n + 1/C(2n,n) | rigorous, elementary |
-| L6 | D_𝐇 → ∞ in probability | rigorous **modulo** the standard invariance principle for random-walk local times (cited, not reproved) |
+| L6 | D_𝐇 → ∞ in probability | rigorous, given the classical Catalan-forest formula; proof in `L6.md` |
 | Thm | S̄_n → −1/2 | follows from L0–L6 |
 | C1 | 1/2 − P_n = 1/(2√(π n)) + O(1/n), i.e. c = 1/(2√π) ≈ 0.28209 | **conjecture** (heuristic + numerics: 0.2815 ± 0.0008 from the total, 0.28215 from the dominant term) |
 | C2 | 1/2 − P_n = c/√n + (α + (−1)^{n+1}β)/n + …, with α ≈ 0.20, β ≈ 0.10; the generic term alone is (−1)^{n+1}/(4n) | **conjecture** (numerics) |
@@ -127,7 +127,9 @@ Rotate to level c ∈ I_j with j < M. Since T is strictly decreasing, Y ∈ NZ i
 
 The last term is the single deal G(c) = M (West holds the n top cards). Since L_c − L_{c−1} = D_c − D_{c−2}, the middle term is ≤ 10δ_n. ∎
 
-## 7. L6 — local time at the median level diverges (rigorous modulo a cited invariance principle)
+## 7. L6 — local time at the median level diverges
+
+**Superseded.** `L6.md` Theorem A proves P(D_𝐇 ≤ K) → 0 elementarily, which is all §8 uses. The sketch below is kept only for the χ₃ limit law, which is not needed.
 
 **Lemma 6.** D_𝐇/√(n/2) converges in law to ℓ^q, the occupation density of a standard Brownian bridge b at the level q that splits its time in half. Since ℓ^q > 0 a.s., D_𝐇 → ∞ in probability.
 
@@ -161,7 +163,7 @@ Here 1/(2D_𝐇 − 1) ≤ 1 and → 0 in probability by L6, so the expectation 
 
 So 1/2 − P_n ≈ E[1/(2(2D_𝐇 − 1))] ≈ E[1/(2√(2n)·χ₃)] = **1/(2√(πn))**, using E[1/χ₃] = √(2/π). Equivalently P(Z) ≈ 1/√(πn) ≈ 0.5642/√n.
 
-Making this rigorous needs (i) uniform integrability of √n/D_𝐇, i.e. P(D_𝐇 ≤ ε√n) = O(ε^{1+η}), and (ii) control of the generic and exception-net terms at order o(n^{−1/2}), i.e. beyond the crude TV bound. Neither is done here.
+Making this rigorous needs (i) uniform integrability of √n/D_𝐇, i.e. P(D_𝐇 ≤ ε√n) = O(ε^{1+η}), now proved (`L6.md` Corollary C1), and (ii) control of the generic and exception-net terms at order o(n^{−1/2}), i.e. beyond the crude TV bound, which is still open.
 
 ## 9. Numerical evidence
 
