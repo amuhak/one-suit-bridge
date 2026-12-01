@@ -1,0 +1,114 @@
+n=20 deals=800000000 (70.6s)
+  P_n=0.429535 +- 0.000018   (1/2-P)*sqrt(n)=0.3151 +- 0.0001
+  reduced estimator: (1/2-P)*sqrt(n)=0.3151 +- 0.0000
+  sqrt(n)*: E g/2=-0.0569+-0.0000  P(Z,W)=0.3242(rot 0.3241)  excnet=0.0478  P(Z)=0.6483(rot 0.6483)  P(exc)=0.2691  E1/(2D-1)=0.6605
+  n^(1/4)*delta_n=0.7222   generic-cost frac=0.512723   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7672 (chi3: 0.7979)  Ex=1.5872 (1.5958)  Ex^2=2.9061 (3)
+n=21 deals=761904761 (53.1s)
+  P_n=0.420232 +- 0.000018   (1/2-P)*sqrt(n)=0.3655 +- 0.0001
+  reduced estimator: (1/2-P)*sqrt(n)=0.3656 +- 0.0000
+  sqrt(n)*: E g/2=0.0549+-0.0000  P(Z,W)=0.3230(rot 0.3230)  excnet=-0.0123  P(Z)=0.6461(rot 0.6461)  P(exc)=0.2726  E1/(2D-1)=0.6576
+  n^(1/4)*delta_n=0.7214   generic-cost frac=0.488022   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7675 (chi3: 0.7979)  Ex=1.5884 (1.5958)  Ex^2=2.9126 (3)
+n=30 deals=533333333 (54.8s)
+  P_n=0.443709 +- 0.000022   (1/2-P)*sqrt(n)=0.3083 +- 0.0001
+  reduced estimator: (1/2-P)*sqrt(n)=0.3083 +- 0.0001
+  sqrt(n)*: E g/2=-0.0462+-0.0000  P(Z,W)=0.3160(rot 0.3159)  excnet=0.0385  P(Z)=0.6318(rot 0.6319)  P(exc)=0.3130  E1/(2D-1)=0.6395
+  n^(1/4)*delta_n=0.7162   generic-cost frac=0.508431   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7701 (chi3: 0.7979)  Ex=1.5948 (1.5958)  Ex^2=2.9488 (3)
+n=31 deals=516129032 (48.2s)
+  P_n=0.437607 +- 0.000022   (1/2-P)*sqrt(n)=0.3474 +- 0.0001
+  reduced estimator: (1/2-P)*sqrt(n)=0.3474 +- 0.0001
+  sqrt(n)*: E g/2=0.0452+-0.0000  P(Z,W)=0.3154(rot 0.3153)  excnet=-0.0131  P(Z)=0.6307(rot 0.6306)  P(exc)=0.3151  E1/(2D-1)=0.6381
+  n^(1/4)*delta_n=0.7157   generic-cost frac=0.491884   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7703 (chi3: 0.7979)  Ex=1.5953 (1.5958)  Ex^2=2.9516 (3)
+n=50 deals=320000000 (50.5s)
+  P_n=0.457409 +- 0.000028   (1/2-P)*sqrt(n)=0.3012 +- 0.0002
+  reduced estimator: (1/2-P)*sqrt(n)=0.3011 +- 0.0001
+  sqrt(n)*: E g/2=-0.0357+-0.0000  P(Z,W)=0.3080(rot 0.3079)  excnet=0.0289  P(Z)=0.6159(rot 0.6158)  P(exc)=0.3610  E1/(2D-1)=0.6203
+  n^(1/4)*delta_n=0.7103   generic-cost frac=0.505047   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7743 (chi3: 0.7979)  Ex=1.5995 (1.5958)  Ex^2=2.9804 (3)
+n=51 deals=313725490 (54.8s)
+  P_n=0.453842 +- 0.000028   (1/2-P)*sqrt(n)=0.3296 +- 0.0002
+  reduced estimator: (1/2-P)*sqrt(n)=0.3298 +- 0.0001
+  sqrt(n)*: E g/2=0.0352+-0.0000  P(Z,W)=0.3077(rot 0.3077)  excnet=-0.0130  P(Z)=0.6153(rot 0.6154)  P(exc)=0.3621  E1/(2D-1)=0.6196
+  n^(1/4)*delta_n=0.7101   generic-cost frac=0.495108   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7745 (chi3: 0.7979)  Ex=1.5996 (1.5958)  Ex^2=2.9813 (3)
+n=100 deals=160000000 (51.6s)
+  P_n=0.470595 +- 0.000039   (1/2-P)*sqrt(n)=0.2940 +- 0.0004
+  reduced estimator: (1/2-P)*sqrt(n)=0.2947 +- 0.0002
+  sqrt(n)*: E g/2=-0.0251+-0.0000  P(Z,W)=0.3001(rot 0.3002)  excnet=0.0196  P(Z)=0.6003(rot 0.6004)  P(exc)=0.4142  E1/(2D-1)=0.6024
+  n^(1/4)*delta_n=0.7045   generic-cost frac=0.502571   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7799 (chi3: 0.7979)  Ex=1.6014 (1.5958)  Ex^2=2.9999 (3)
+n=101 deals=158415841 (50.8s)
+  P_n=0.468729 +- 0.000040   (1/2-P)*sqrt(n)=0.3143 +- 0.0004
+  reduced estimator: (1/2-P)*sqrt(n)=0.3139 +- 0.0002
+  sqrt(n)*: E g/2=0.0250+-0.0000  P(Z,W)=0.3003(rot 0.3001)  excnet=-0.0111  P(Z)=0.6002(rot 0.6001)  P(exc)=0.4144  E1/(2D-1)=0.6023
+  n^(1/4)*delta_n=0.7045   generic-cost frac=0.497500   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7801 (chi3: 0.7979)  Ex=1.6014 (1.5958)  Ex^2=3.0002 (3)
+n=200 deals=80000000 (41.0s)
+  P_n=0.479454 +- 0.000056   (1/2-P)*sqrt(n)=0.2906 +- 0.0008
+  reduced estimator: (1/2-P)*sqrt(n)=0.2908 +- 0.0003
+  sqrt(n)*: E g/2=-0.0177+-0.0000  P(Z,W)=0.2947(rot 0.2948)  excnet=0.0137  P(Z)=0.5894(rot 0.5896)  P(exc)=0.4548  E1/(2D-1)=0.5906
+  n^(1/4)*delta_n=0.7006   generic-cost frac=0.501263   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7846 (chi3: 0.7979)  Ex=1.6012 (1.5958)  Ex^2=3.0069 (3)
+n=201 deals=79601990 (41.8s)
+  P_n=0.478565 +- 0.000056   (1/2-P)*sqrt(n)=0.3039 +- 0.0008
+  reduced estimator: (1/2-P)*sqrt(n)=0.3037 +- 0.0003
+  sqrt(n)*: E g/2=0.0177+-0.0000  P(Z,W)=0.2948(rot 0.2948)  excnet=-0.0088  P(Z)=0.5897(rot 0.5896)  P(exc)=0.4546  E1/(2D-1)=0.5906
+  n^(1/4)*delta_n=0.7006   generic-cost frac=0.498741   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7847 (chi3: 0.7979)  Ex=1.6011 (1.5958)  Ex^2=3.0069 (3)
+n=500 deals=32000000 (38.6s)
+  P_n=0.487198 +- 0.000088   (1/2-P)*sqrt(n)=0.2863 +- 0.0020
+  reduced estimator: (1/2-P)*sqrt(n)=0.2872 +- 0.0006
+  sqrt(n)*: E g/2=-0.0112+-0.0001  P(Z,W)=0.2887(rot 0.2900)  excnet=0.0084  P(Z)=0.5788(rot 0.5799)  P(exc)=0.4935  E1/(2D-1)=0.5804
+  n^(1/4)*delta_n=0.6972   generic-cost frac=0.500486   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7889 (chi3: 0.7979)  Ex=1.6001 (1.5958)  Ex^2=3.0088 (3)
+n=501 deals=31936127 (41.1s)
+  P_n=0.486916 +- 0.000088   (1/2-P)*sqrt(n)=0.2929 +- 0.0020
+  reduced estimator: (1/2-P)*sqrt(n)=0.2944 +- 0.0006
+  sqrt(n)*: E g/2=0.0112+-0.0001  P(Z,W)=0.2901(rot 0.2900)  excnet=-0.0068  P(Z)=0.5797(rot 0.5800)  P(exc)=0.4934  E1/(2D-1)=0.5804
+  n^(1/4)*delta_n=0.6971   generic-cost frac=0.499575   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7891 (chi3: 0.7979)  Ex=1.6000 (1.5958)  Ex^2=3.0083 (3)
+n=1000 deals=16000000 (46.3s)
+  P_n=0.490990 +- 0.000125   (1/2-P)*sqrt(n)=0.2849 +- 0.0040
+  reduced estimator: (1/2-P)*sqrt(n)=0.2852 +- 0.0010
+  sqrt(n)*: E g/2=-0.0080+-0.0001  P(Z,W)=0.2883(rot 0.2877)  excnet=0.0056  P(Z)=0.5762(rot 0.5753)  P(exc)=0.5149  E1/(2D-1)=0.5755
+  n^(1/4)*delta_n=0.6954   generic-cost frac=0.500284   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7913 (chi3: 0.7979)  Ex=1.5992 (1.5958)  Ex^2=3.0077 (3)
+n=1001 deals=15984015 (46.1s)
+  P_n=0.490925 +- 0.000125   (1/2-P)*sqrt(n)=0.2871 +- 0.0040
+  reduced estimator: (1/2-P)*sqrt(n)=0.2896 +- 0.0010
+  sqrt(n)*: E g/2=0.0080+-0.0001  P(Z,W)=0.2870(rot 0.2876)  excnet=-0.0060  P(Z)=0.5739(rot 0.5753)  P(exc)=0.5134  E1/(2D-1)=0.5755
+  n^(1/4)*delta_n=0.6954   generic-cost frac=0.499806   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7914 (chi3: 0.7979)  Ex=1.5991 (1.5958)  Ex^2=3.0072 (3)
+n=2000 deals=8000000 (43.5s)
+  P_n=0.493927 +- 0.000177   (1/2-P)*sqrt(n)=0.2716 +- 0.0079
+  reduced estimator: (1/2-P)*sqrt(n)=0.2862 +- 0.0017
+  sqrt(n)*: E g/2=-0.0057+-0.0001  P(Z,W)=0.2860(rot 0.2861)  excnet=0.0059  P(Z)=0.5728(rot 0.5721)  P(exc)=0.5292  E1/(2D-1)=0.5722
+  n^(1/4)*delta_n=0.6942   generic-cost frac=0.500453   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7933 (chi3: 0.7979)  Ex=1.5981 (1.5958)  Ex^2=3.0055 (3)
+n=2001 deals=7996001 (43.7s)
+  P_n=0.493450 +- 0.000177   (1/2-P)*sqrt(n)=0.2930 +- 0.0079
+  reduced estimator: (1/2-P)*sqrt(n)=0.2898 +- 0.0017
+  sqrt(n)*: E g/2=0.0056+-0.0001  P(Z,W)=0.2868(rot 0.2860)  excnet=-0.0018  P(Z)=0.5741(rot 0.5719)  P(exc)=0.5267  E1/(2D-1)=0.5721
+  n^(1/4)*delta_n=0.6943   generic-cost frac=0.499823   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7932 (chi3: 0.7979)  Ex=1.5985 (1.5958)  Ex^2=3.0069 (3)
+n=5000 deals=3200000 (36.5s)
+  P_n=0.496474 +- 0.000280   (1/2-P)*sqrt(n)=0.2493 +- 0.0198
+  reduced estimator: (1/2-P)*sqrt(n)=0.2801 +- 0.0035
+  sqrt(n)*: E g/2=-0.0034+-0.0002  P(Z,W)=0.2829(rot 0.2843)  excnet=-0.0007  P(Z)=0.5692(rot 0.5685)  P(exc)=0.5397  E1/(2D-1)=0.5689
+  n^(1/4)*delta_n=0.6932   generic-cost frac=0.500464   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7946 (chi3: 0.7979)  Ex=1.5978 (1.5958)  Ex^2=3.0051 (3)
+n=5001 deals=3199360 (37.0s)
+  P_n=0.495877 +- 0.000280   (1/2-P)*sqrt(n)=0.2916 +- 0.0198
+  reduced estimator: (1/2-P)*sqrt(n)=0.2900 +- 0.0035
+  sqrt(n)*: E g/2=0.0037+-0.0002  P(Z,W)=0.2830(rot 0.2849)  excnet=0.0015  P(Z)=0.5665(rot 0.5698)  P(exc)=0.5430  E1/(2D-1)=0.5695
+  n^(1/4)*delta_n=0.6932   generic-cost frac=0.499899   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7955 (chi3: 0.7979)  Ex=1.5970 (1.5958)  Ex^2=3.0028 (3)
+n=10000 deals=1600000 (35.8s)
+  P_n=0.497107 +- 0.000395   (1/2-P)*sqrt(n)=0.2893 +- 0.0395
+  reduced estimator: (1/2-P)*sqrt(n)=0.2769 +- 0.0059
+  sqrt(n)*: E g/2=-0.0023+-0.0003  P(Z,W)=0.2823(rot 0.2841)  excnet=-0.0049  P(Z)=0.5621(rot 0.5682)  P(exc)=0.5459  E1/(2D-1)=0.5678
+  n^(1/4)*delta_n=0.6926   generic-cost frac=0.499881   Hb!=lo: 0   exc not near zero: 0
+  D_Hb/sqrt(n/2): E1/x=0.7960 (chi3: 0.7979)  Ex=1.5967 (1.5958)  Ex^2=3.0026 (3)
