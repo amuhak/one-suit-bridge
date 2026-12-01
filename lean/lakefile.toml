@@ -1,0 +1,11 @@
+name = "whist"
+defaultTargets = ["Whist", "Blind"]
+
+[[lean_lib]]
+name = "Whist"
+moreLeanArgs = ["--threads=8"]
+
+[[lean_lib]]
+name = "Blind"
+globs = ["Blind.+"]
+moreLeanArgs = ["--threads=8"]
