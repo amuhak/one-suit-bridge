@@ -63,3 +63,6 @@ open Whist
 #print axioms Whist.Paper.Linear.tArray_eq
 #print axioms Whist.Paper.Linear.A_eq_one_iff
 #print axioms Whist.Paper.Linear.HF_eq
+#print axioms Whist.Paper.FiveCard.five_card
+#print axioms Whist.Paper.FiveCard.theorem_7_2
+#print axioms Whist.Paper.FiveCard.theorem_7_1

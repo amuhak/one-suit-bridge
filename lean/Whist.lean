@@ -17,3 +17,4 @@ import Whist.Paper.Normal
 import Whist.Paper.Greedy
 import Whist.Paper.HoldUp
 import Whist.Paper.Linear
+import Whist.Paper.FiveCard

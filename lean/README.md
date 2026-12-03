@@ -120,6 +120,7 @@ ace); `exc` = **Exc** (not **Z**, and Thm 9.1's exceptional branch fires: East a
 | `Normal` | Prop. 4.1, Lemma 5.1, Thms 8.2, 8.3 | the normal strategy itself (any tie-break) secures `⌊(n+H̲)/2⌋` / `⌈(n+H̲)/2⌉` tricks against every defence; the four-game totals; T after a trick; the normal lead maximises the sum of `A'` |
 | `Greedy` | Thms 6.1, 6.2 | Greedy Whist value `F n H_Greedy` / `G n H_Greedy`; for odd `n` the same player takes the majority whoever leads |
 | `HoldUp` | Lemma 9.3, Thm 9.4 | no point holding up when the opponent leads his smallest card, or when one can win with a card other than the ace |
+| `FiveCard` | Thms 7.1, 7.2 | Five-card: with `T_0 > 0` West wins, `< 0` East wins, `= 0` the leader wins; the normal strategy is optimal in Generalized Greedy Whist for every order-preserving score on `L_n` (saddle-point form) |
 | `Linear` | Thm 10.1 | the paper's one-pass T-array procedure equals `T_k`; `A_{ij} = 1 ↔ S(i+j−1) > j−i`; a one-pass `HF = H` |
 
 Lemma 2 and (★) are facts about `H` as defined by Theorem 9.1's rule, so they need no
