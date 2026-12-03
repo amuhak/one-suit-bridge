@@ -10,3 +10,4 @@ import Whist.WastlundCheck
 import Whist.Bridge
 import Whist.Median
 import Whist.Decomposition
+import Whist.Interlaced

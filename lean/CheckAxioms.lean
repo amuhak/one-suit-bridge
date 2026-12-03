@@ -36,3 +36,6 @@ open Whist
 #print axioms dealSum_decomposition_le_6
 #print axioms condE3_iff
 #print axioms condW3_iff
+-- Interlaced hands (report Section 5)
+#print axioms interlaced_evens
+#print axioms interlaced_odds

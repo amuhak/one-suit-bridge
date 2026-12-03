@@ -84,6 +84,7 @@ ace); `exc` = **Exc** (not **Z**, and Thm 9.1's exceptional branch fires: East a
 | `V_parity` | LeadLemma | `V n L R ≡ n (mod 2)` | proved |
 | `lead_lemma` | LeadLemma | `Good n L R → V(L,R) + V(R,L) ∈ {0, −2}` | proved |
 | `averaging` | Averaging | `dealSum n = −#{d : V(L,R) + V(R,L) = −2}` | proved |
+| `interlaced_evens`, `interlaced_odds` | Interlaced | report §5: `V(evens, odds) = n mod 2` on `1..2n`; `V(odds, evens) = V(evens, odds) − 2` for `n ≥ 1` | proved |
 | `wastlundHyp_le_6` | WastlundCheck | `HypAt n d` for every deal with `n ≤ 6` | `decide +kernel` up to `n = 6` (`n = 7` needs >46 GB of kernel memory; not attempted further) |
 | `checkHyp_sound` | WastlundCheck | the Boolean check implies `HypAt` (via `table_get`) | proved |
 | `T_eq_Tp` | Bridge | Lemma 1: `T_k = 2N_k − n + k` for `\|k\| ≤ n` | proved |
