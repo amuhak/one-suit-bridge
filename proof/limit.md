@@ -11,13 +11,13 @@ where D_𝐇 is the local time of the deal's random-walk bridge at its "median l
 | Step | Content | Status |
 |---|---|---|
 | L0 | S̄_n = −P_n | rigorous; Lean (`dealSum_eq_neg_count_oddH'`) |
-| L1 | bridge encoding T_k = 2N_k − n + k; Lemma 5.2 | rigorous, elementary |
+| L1 | bridge encoding T_k = 2N_k − n + k; Lemma 5.2 | rigorous; Lean (`T_eq_Tp`, `Tp_strictAnti`) |
 | L2 | where Thm 9.1 deviates from the generic rule; decomposition (★) | rigorous; Lean (`dealSum_decomposition'`) |
-| L3 | rotation identity | rigorous, elementary |
-| L4 | generic term ≤ δ_n/2 = O(n^{−1/4}) | rigorous, elementary |
-| L5 | P(zero case or exception) ≤ 5E[1/(2D_𝐇−1)] + 10δ_n + 1/C(2n,n) | rigorous, elementary |
-| L6 | D_𝐇 → ∞ in probability | rigorous, elementary; proof in `L6.md` |
-| Thm | S̄_n → −1/2 | follows from L0–L6 |
+| L3 | rotation identity | rigorous; Lean (`Limit/Rot`, `Limit/Generic`) |
+| L4 | generic term ≤ δ_n/2 = O(n^{−1/4}) | rigorous; Lean proves δ_n → 0 (`gen_bound`, `Q_le`), not the rate |
+| L5 | P(zero case or exception) ≤ 5E[1/(2D_𝐇−1)] + 10δ_n + 1/C(2n,n) | rigorous; Lean in the form P(NZ) ≤ P(D_𝐇 ≤ K) + 5/(2K+1) + 10δ_n (`nz_bound`) |
+| L6 | D_𝐇 → ∞ in probability | rigorous; proof in `L6.md`; Lean (`lemmaA`, `split_bound`, `cycle_bound`) |
+| Thm | S̄_n → −1/2 | rigorous; Lean (`Whist.Limit.limit_half`) |
 | C1 | 1/2 − P_n = 1/(2√(π n)) + O(1/n), i.e. c = 1/(2√π) ≈ 0.28209 | **conjecture** (heuristic + numerics: 0.2815 ± 0.0008 from the total, 0.28215 from the dominant term) |
 | C2 | 1/2 − P_n = c/√n + (α + (−1)^{n+1}β)/n + …, with α ≈ 0.20, β ≈ 0.10; the generic term alone is (−1)^{n+1}/(4n) | **conjecture** (numerics) |
 

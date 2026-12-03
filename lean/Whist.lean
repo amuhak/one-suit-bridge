@@ -18,3 +18,4 @@ import Whist.Paper.Greedy
 import Whist.Paper.HoldUp
 import Whist.Paper.Linear
 import Whist.Paper.FiveCard
+import Whist.Limit.Main

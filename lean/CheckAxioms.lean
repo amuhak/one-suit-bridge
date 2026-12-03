@@ -66,3 +66,13 @@ open Whist
 #print axioms Whist.Paper.FiveCard.five_card
 #print axioms Whist.Paper.FiveCard.theorem_7_2
 #print axioms Whist.Paper.FiveCard.theorem_7_1
+-- The limit S̄ₙ → −1/2 (Whist/Limit)
+#print axioms Whist.Limit.limit_half
+#print axioms Whist.Limit.gen_bound
+#print axioms Whist.Limit.sum_vis_sq
+#print axioms Whist.Limit.Q_le
+#print axioms Whist.Limit.nz_bound
+#print axioms Whist.Limit.lemmaA
+#print axioms Whist.Limit.split_bound
+#print axioms Whist.Limit.cycle_bound
+#print axioms Whist.Limit.count_hstar

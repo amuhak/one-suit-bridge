@@ -123,6 +123,20 @@ ace); `exc` = **Exc** (not **Z**, and Thm 9.1's exceptional branch fires: East a
 | `FiveCard` | Thms 7.1, 7.2 | Five-card: with `T_0 > 0` West wins, `< 0` East wins, `= 0` the leader wins; the normal strategy is optimal in Generalized Greedy Whist for every order-preserving score on `L_n` (saddle-point form) |
 | `Linear` | Thm 10.1 | the paper's one-pass T-array procedure equals `T_k`; `A_{ij} = 1 ↔ S(i+j−1) > j−i`; a one-pass `HF = H` |
 
+**The limit** (`Whist/Limit/`, `proof/limit.md` §4–§8, `proof/L6.md`; all proved):
+
+| Theorem | File | Statement |
+|---|---|---|
+| `limit_half` | Main | **`dealSum n / C(2n,n) → −1/2`** (`Filter.Tendsto … atTop (𝓝 (−1/2))`) |
+| `median_rot`, `aceW_rot`, `nearZero_rot`, `sum_rot` | Rot | L3: rotating a deal to start after card `r` shifts every level by `X_r`; `𝐇(ρ_r ξ) = G(X_r) − X_r` |
+| `gen_bound` | Generic | L4: `2n·\|Σ_deals (−1)^{n+𝐇+a}\| ≤ Q = Σ_deals Σ_c \|U_c − D_c\|` |
+| `sum_vis_sq`, `Q_le` | Pairs | `Σ_deals (U_c − D_c)² = Σ_deals L_c`; `Q ≤ C√(2n(2ρ+1)) + 2n·#{H* > ρ}` |
+| `count_hstar`, `choose_sq_le`, `four_pow_le` | Tail | `#{H* > ρ}(n + (ρ+1)²) ≤ 2nC`; `C(N,j)²(N+1) ≤ 4^N`; `4^n ≤ 2nC(2n,n)` |
+| `nz_bound`, `zero_nz`, `exc_nz` | NearZero | L5: **Z**, **Exc** ⊂ **NZ**; `(2K+1)2n#NZ ≤ (2K+1)2n#{D_𝐇 ≤ K} + 10nC + 10(2K+1)Q` |
+| `lemmaA`, `Dmed_zero` | LemmaA | L6 Lemma A as an injection into rotated walks starting on the edge `{0,1}` |
+| `split_bound` | Split | such walks with `D_0 = k`, `N_0 = k+U` number at most `Cat_k(U)·Cat_k(n−k−U)` |
+| `cycle_bound` | Cycle | cycle lemma: `(2j+k)·Cat_k(j) ≤ k·C(2j+k, j)` |
+
 Lemma 2 and (★) are facts about `H` as defined by Theorem 9.1's rule, so they need no
 hypothesis; `WastlundHyp` is needed only to identify the lead's cost with `1[n + H odd]`.
 
@@ -143,6 +157,14 @@ trusted.
   `H = H̄`. Every reply is handled directly, so Lemma 9.3 (a game-level argument) is not needed.
   Two subcases of Case IV(W) (`h̄ ∈ {0, 1}`, East takes with the ace) are proved by a different
   route from the paper's (`CaseIV.lean`).
+
+- **The limit** (`Whist/Limit/`, ~3200 lines). Pure counting until `Main.lean`. It follows
+  `limit.md` with three changes: L4's second moment comes from an exact identity (reflecting the
+  walk between any two visits to level `c` is an involution that flips one sign), not from
+  excursion signs; the tail of the maximum is a reflection injection plus
+  `C(2n,n+h)(n+h²) ≤ nC(2n,n)`, not a Gaussian integral; and L6 uses only the cycle-lemma upper
+  bound and `C(N,j)²(N+1) ≤ 4^N`. No rate is proved in Lean: `Main.lean` takes `ρ ≈ A√n`
+  and lets `n → ∞`, then `A`, then `K → ∞`.
 
 - **Lead never helps.** With distinct cards, `V(L,R)` is max-min and `−V(R,L)` is min-max of the
   same payoff matrix (`pay_swap`), so no induction is needed.

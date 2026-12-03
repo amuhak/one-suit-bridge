@@ -13,7 +13,8 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 | Interlaced hands (part (e)): evens leading score 1 for odd n and 0 for even n; odds leading score 2 less | Proved in Lean for all n | `lean/Whist/Interlaced.lean` |
 | Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `enumerate/`, `dp-solver/`, `results/` |
 | 𝐇 = Wästlund's H̲, the path encoding, and the decomposition (★) behind the limit proof | Proved in Lean for all n, including S̄ₙ = −#{n+H odd}/C(2n,n) | `lean/Whist/{Bridge,Median,Decomposition}.lean` |
-| **S̄ₙ → −1/2**, with \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper; the steps using Wästlund's theorems are in Lean | `proof/limit.md`, `proof/L6.md` |
+| **S̄ₙ → −1/2** | Proved in Lean (`Whist.Limit.limit_half`) | `lean/Whist/Limit/`, `proof/limit.md`, `proof/L6.md` |
+| \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper | `proof/limit.md`, `proof/L6.md` |
 | S̄ₙ = −1/2 + 1/(2√(πn)) + O(1/n) | Conjecture; numerics agree to 3 digits | `proof/limit.md` §8–9 |
 
 Wästlund's theorems are reproved in Lean (`lean/Whist/W91/`): J. Wästlund, *A solution of two-person single-suit whist*, Electron. J. Combin. 12 (2005) #R43, [doi:10.37236/1940](https://doi.org/10.37236/1940). We checked them against brute-force minimax on every deal with n ≤ 10.
