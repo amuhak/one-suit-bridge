@@ -11,3 +11,4 @@ import Whist.Bridge
 import Whist.Median
 import Whist.Decomposition
 import Whist.Interlaced
+import Whist.W91.Main

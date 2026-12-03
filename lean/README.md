@@ -1,7 +1,8 @@
 # Two-person single-suit whist in Lean 4
 
 Lean 4.36.0 with Mathlib (tag `v4.36.0`, same toolchain). No `sorry`, no `native_decide`, no
-`axiom`. Wästlund's Theorems 8.1 + 9.1 enter only as the explicit hypothesis `WastlundHyp`,
+`axiom`. Wästlund's Theorems 8.1 + 9.1 are stated as `WastlundHyp` and proved for every deal in
+`Whist/W91/` (`W91.wastlundHyp`). Theorems in the older files still take it as an explicit argument,
 which theorems that need it take as an argument.
 
 ## Check
@@ -105,8 +106,10 @@ ace); `exc` = **Exc** (not **Z**, and Thm 9.1's exceptional branch fires: East a
 | `star_count` | Decomposition | `#{n+H odd} = #{gc} − #{Z,a=1} − #{Exc,gc=1} + #{Exc,gc=0}` | proved |
 | `star_identity` | Decomposition | (★) × `2C(2n,n)`: `C − 2#{n+H odd} = Σ_d (−1)^{n+𝐇+a} + 2#{Z,a=1} + 2(#{Exc,gc=1} − #{Exc,gc=0})` | proved |
 | `dealSum_eq_neg_count_oddH_of` | Decomposition | if `HypAt` holds on all deals of size `n`, `dealSum n = −#{n+H odd}` | proved (hypothesis per `n`) |
-| `dealSum_eq_neg_count_oddH` | Decomposition | L0: `dealSum n = −#{n+H odd}` | depends on `WastlundHyp` |
-| `dealSum_decomposition` | Decomposition | L0 + (★): `dealSum n = −(#{gc} − #{Z,a=1} − #{Exc,gc=1} + #{Exc,gc=0})` | depends on `WastlundHyp` |
+| `dealSum_eq_neg_count_oddH` | Decomposition | L0: `dealSum n = −#{n+H odd}` | takes `WastlundHyp`; `dealSum_eq_neg_count_oddH'` (W91/Main) is unconditional |
+| `dealSum_decomposition` | Decomposition | L0 + (★): `dealSum n = −(#{gc} − #{Z,a=1} − #{Exc,gc=1} + #{Exc,gc=0})` | takes `WastlundHyp`; `dealSum_decomposition'` is unconditional |
+| `W91.wastlundHyp` | W91/Main | **Wästlund's Theorems 8.1 + 9.1: `HypAt n d` for every `n` and deal** | proved |
+| `W91.value` | W91/Main | `V = 2⌊(n+H)/2⌋ − n` on every deal | proved |
 | `dealSum_decomposition_le_6` | Decomposition | the same for `n ≤ 6` | `decide +kernel` up to `n = 6` |
 
 Lemma 2 and (★) are facts about `H` as defined by Theorem 9.1's rule, so they need no
@@ -118,6 +121,17 @@ hypothesis; `WastlundHyp` is needed only to identify the lead's cost with `1[n +
 trusted.
 
 ## Proof notes
+
+- **Wästlund's theorems** (`Whist/W91/`, ~4900 lines). Induction on `n` (`Main.lean`). By
+  induction, each first-trick payoff is a function of `H` of the remaining deal (`payD`), so the
+  step reduces to two statements about `H` alone: West on lead can secure `F(H)`
+  (`LeadGe`), and West playing second can secure `G(H)` (`SecondGe`); the upper bound is
+  `SecondGe` for the swapped deal (`Symm.lean`: `H ↦ −H`). The remaining deal enters only through
+  its matrix (`IsDel`: row `i` and column `j` deleted). `P82.lean` is Theorem 8.2 (the normal
+  strategy secures `H̲`); `CaseI..IV.lean` are the four classes of Theorem 9.1 on which
+  `H = H̄`. Every reply is handled directly, so Lemma 9.3 (a game-level argument) is not needed.
+  Two subcases of Case IV(W) (`h̄ ∈ {0, 1}`, East takes with the ace) are proved by a different
+  route from the paper's (`CaseIV.lean`).
 
 - **Lead never helps.** With distinct cards, `V(L,R)` is max-min and `−V(R,L)` is min-max of the
   same payoff matrix (`pay_swap`), so no induction is needed.

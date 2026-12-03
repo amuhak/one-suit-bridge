@@ -39,3 +39,8 @@ open Whist
 -- Interlaced hands (report Section 5)
 #print axioms interlaced_evens
 #print axioms interlaced_odds
+-- Wästlund's Theorems 8.1 + 9.1 for every deal (Whist/W91)
+#print axioms Whist.W91.wastlundHyp
+#print axioms Whist.W91.value
+#print axioms dealSum_eq_neg_count_oddH'
+#print axioms dealSum_decomposition'

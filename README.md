@@ -6,15 +6,16 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 
 | Result | Status | Where |
 |---|---|---|
+| Wästlund's Theorems 8.1 and 9.1 (the exact value of every deal) | Proved in Lean for all n | `lean/Whist/W91/` |
 | Having the lead never helps and costs at most one trick, in every deal | Proved in Lean (also Kahn–Lagarias–Witsenhausen 1987) | `lean/Whist/LeadLemma.lean` |
 | S̄ₙ = −(fraction of deals where the lead costs a trick) | Proved in Lean | `lean/Whist/Averaging.lean` |
 | Interlaced hands (part (e)): evens leading score 1 for odd n and 0 for even n; odds leading score 2 less | Proved in Lean for all n | `lean/Whist/Interlaced.lean` |
 | Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `enumerate/`, `dp-solver/`, `results/` |
-| 𝐇 = Wästlund's H̲, the path encoding, and the decomposition (★) behind the limit proof | Proved in Lean for all n; S̄ₙ = −#{n+H odd}/C(2n,n) assumes Wästlund's theorems, which are checked in Lean for n ≤ 6 | `lean/Whist/{Bridge,Median,Decomposition}.lean` |
-| **S̄ₙ → −1/2**, with \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper, given Wästlund's Theorems 8.1 and 9.1 | `proof/limit.md`, `proof/L6.md` |
+| 𝐇 = Wästlund's H̲, the path encoding, and the decomposition (★) behind the limit proof | Proved in Lean for all n, including S̄ₙ = −#{n+H odd}/C(2n,n) | `lean/Whist/{Bridge,Median,Decomposition}.lean` |
+| **S̄ₙ → −1/2**, with \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper; the steps using Wästlund's theorems are in Lean | `proof/limit.md`, `proof/L6.md` |
 | S̄ₙ = −1/2 + 1/(2√(πn)) + O(1/n) | Conjecture; numerics agree to 3 digits | `proof/limit.md` §8–9 |
 
-Wästlund's theorems are cited, not reproved: J. Wästlund, *A solution of two-person single-suit whist*, Electron. J. Combin. 12 (2005) #R43, [doi:10.37236/1940](https://doi.org/10.37236/1940). We checked them against brute-force minimax on every deal with n ≤ 10.
+Wästlund's theorems are reproved in Lean (`lean/Whist/W91/`): J. Wästlund, *A solution of two-person single-suit whist*, Electron. J. Combin. 12 (2005) #R43, [doi:10.37236/1940](https://doi.org/10.37236/1940). We checked them against brute-force minimax on every deal with n ≤ 10.
 
 ## Layout
 

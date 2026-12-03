@@ -10,9 +10,9 @@ where D_𝐇 is the local time of the deal's random-walk bridge at its "median l
 
 | Step | Content | Status |
 |---|---|---|
-| L0 | S̄_n = −P_n | rigorous, given Wästlund Thm 8.1 |
+| L0 | S̄_n = −P_n | rigorous; Lean (`dealSum_eq_neg_count_oddH'`) |
 | L1 | bridge encoding T_k = 2N_k − n + k; Lemma 5.2 | rigorous, elementary |
-| L2 | where Thm 9.1 deviates from the generic rule; decomposition (★) | rigorous, given Wästlund Thm 9.1 |
+| L2 | where Thm 9.1 deviates from the generic rule; decomposition (★) | rigorous; Lean (`dealSum_decomposition'`) |
 | L3 | rotation identity | rigorous, elementary |
 | L4 | generic term ≤ δ_n/2 = O(n^{−1/4}) | rigorous, elementary |
 | L5 | P(zero case or exception) ≤ 5E[1/(2D_𝐇−1)] + 10δ_n + 1/C(2n,n) | rigorous, elementary |
@@ -21,7 +21,7 @@ where D_𝐇 is the local time of the deal's random-walk bridge at its "median l
 | C1 | 1/2 − P_n = 1/(2√(π n)) + O(1/n), i.e. c = 1/(2√π) ≈ 0.28209 | **conjecture** (heuristic + numerics: 0.2815 ± 0.0008 from the total, 0.28215 from the dominant term) |
 | C2 | 1/2 − P_n = c/√n + (α + (−1)^{n+1}β)/n + …, with α ≈ 0.20, β ≈ 0.10; the generic term alone is (−1)^{n+1}/(4n) | **conjecture** (numerics) |
 
-Everything uses Wästlund's Theorems 8.1 and 9.1 as black boxes, in the form stated in the task. I checked them against a full minimax solver for **both** leads on every deal with n ≤ 10 (`check_small.py`: 0 mismatches). Lemma 5.2 and the parity of T_k are reproved in L1, so they are not assumed.
+Everything uses Wästlund's Theorems 8.1 and 9.1 in the form stated in the task; both are now proved in Lean for every deal (`lean/Whist/W91/`). I checked them against a full minimax solver for **both** leads on every deal with n ≤ 10 (`check_small.py`: 0 mismatches). Lemma 5.2 and the parity of T_k are reproved in L1, so they are not assumed.
 
 ## 0. Notation
 
