@@ -16,7 +16,7 @@ where D_𝐇 is the local time of the deal's random-walk bridge at its "median l
 | L3 | rotation identity | rigorous, elementary |
 | L4 | generic term ≤ δ_n/2 = O(n^{−1/4}) | rigorous, elementary |
 | L5 | P(zero case or exception) ≤ 5E[1/(2D_𝐇−1)] + 10δ_n + 1/C(2n,n) | rigorous, elementary |
-| L6 | D_𝐇 → ∞ in probability | rigorous, given the classical Catalan-forest formula; proof in `L6.md` |
+| L6 | D_𝐇 → ∞ in probability | rigorous, elementary; proof in `L6.md` |
 | Thm | S̄_n → −1/2 | follows from L0–L6 |
 | C1 | 1/2 − P_n = 1/(2√(π n)) + O(1/n), i.e. c = 1/(2√π) ≈ 0.28209 | **conjecture** (heuristic + numerics: 0.2815 ± 0.0008 from the total, 0.28215 from the dominant term) |
 | C2 | 1/2 − P_n = c/√n + (α + (−1)^{n+1}β)/n + …, with α ≈ 0.20, β ≈ 0.10; the generic term alone is (−1)^{n+1}/(4n) | **conjecture** (numerics) |
