@@ -7,6 +7,7 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 | Result | Status | Where |
 |---|---|---|
 | Wästlund's Theorems 8.1 and 9.1 (the exact value of every deal) | Proved in Lean for all n | `lean/Whist/W91/` |
+| The rest of Wästlund's paper (Greedy Whist, the normal strategy, holding up, the linear-time algorithm; Five-card in progress) and the report's Lemma 2.1 | Proved in Lean for all n | `lean/Whist/Paper/` |
 | Having the lead never helps and costs at most one trick, in every deal | Proved in Lean (also Kahn–Lagarias–Witsenhausen 1987) | `lean/Whist/LeadLemma.lean` |
 | S̄ₙ = −(fraction of deals where the lead costs a trick) | Proved in Lean | `lean/Whist/Averaging.lean` |
 | Interlaced hands (part (e)): evens leading score 1 for odd n and 0 for even n; odds leading score 2 less | Proved in Lean for all n | `lean/Whist/Interlaced.lean` |

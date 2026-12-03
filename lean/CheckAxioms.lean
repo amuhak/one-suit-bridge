@@ -44,3 +44,22 @@ open Whist
 #print axioms Whist.W91.value
 #print axioms dealSum_eq_neg_count_oddH'
 #print axioms dealSum_decomposition'
+-- The rest of Wästlund's paper (Whist/Paper), and report Lemma 2.1
+#print axioms Whist.Paper.Pruning.follower_win
+#print axioms Whist.Paper.Pruning.follower_lose
+#print axioms Whist.Paper.Pruning.follower_opt_win
+#print axioms Whist.Paper.Pruning.follower_opt_lose
+#print axioms Whist.Paper.Pruning.leader_run
+#print axioms Whist.Paper.Normal.normal_secures_Hlo
+#print axioms Whist.Paper.Normal.normal_east_secures_Hhi
+#print axioms Whist.Paper.Normal.normal_four_games
+#print axioms Whist.Paper.Normal.lemma51
+#print axioms Whist.Paper.Normal.prop41
+#print axioms Whist.Paper.Greedy.greedy_value_lead
+#print axioms Whist.Paper.Greedy.greedy_value_east_leads
+#print axioms Whist.Paper.Greedy.greedy_majority
+#print axioms Whist.Paper.HoldUp.no_point_in_holding_up
+#print axioms Whist.Paper.HoldUp.no_point_in_holding_up_smallest
+#print axioms Whist.Paper.Linear.tArray_eq
+#print axioms Whist.Paper.Linear.A_eq_one_iff
+#print axioms Whist.Paper.Linear.HF_eq

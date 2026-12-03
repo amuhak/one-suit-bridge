@@ -12,3 +12,8 @@ import Whist.Median
 import Whist.Decomposition
 import Whist.Interlaced
 import Whist.W91.Main
+import Whist.Paper.Pruning
+import Whist.Paper.Normal
+import Whist.Paper.Greedy
+import Whist.Paper.HoldUp
+import Whist.Paper.Linear

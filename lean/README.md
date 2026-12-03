@@ -112,6 +112,16 @@ ace); `exc` = **Exc** (not **Z**, and Thm 9.1's exceptional branch fires: East a
 | `W91.value` | W91/Main | `V = 2⌊(n+H)/2⌋ − n` on every deal | proved |
 | `dealSum_decomposition_le_6` | Decomposition | the same for `n ≤ 6` | `decide +kernel` up to `n = 6` |
 
+**The rest of Wästlund's paper, and the report's Lemma 2.1** (`Whist/Paper/`, all proved for every `n`):
+
+| File | Paper | Statement |
+|---|---|---|
+| `Pruning` | report Lemma 2.1 | the follower's lowest winning card beats any higher winning card; the lowest card beats any other losing card (`follower_win`, `follower_lose`, `follower_opt_*`); leads from one run are equivalent (`leader_run`) |
+| `Normal` | Prop. 4.1, Lemma 5.1, Thms 8.2, 8.3 | the normal strategy itself (any tie-break) secures `⌊(n+H̲)/2⌋` / `⌈(n+H̲)/2⌉` tricks against every defence; the four-game totals; T after a trick; the normal lead maximises the sum of `A'` |
+| `Greedy` | Thms 6.1, 6.2 | Greedy Whist value `F n H_Greedy` / `G n H_Greedy`; for odd `n` the same player takes the majority whoever leads |
+| `HoldUp` | Lemma 9.3, Thm 9.4 | no point holding up when the opponent leads his smallest card, or when one can win with a card other than the ace |
+| `Linear` | Thm 10.1 | the paper's one-pass T-array procedure equals `T_k`; `A_{ij} = 1 ↔ S(i+j−1) > j−i`; a one-pass `HF = H` |
+
 Lemma 2 and (★) are facts about `H` as defined by Theorem 9.1's rule, so they need no
 hypothesis; `WastlundHyp` is needed only to identify the lead's cost with `1[n + H odd]`.
 
