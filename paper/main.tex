@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Hm}{\mathbf{H}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Sbar}{\bar S_n}
+
+\title{Two-person single-suit whist: a Lean formalization of W\"astlund's solution and of the average score $-1/2$}
+\author{Amulya Jain}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In two-person single-suit whist the cards $1,\dots,2n$ are split evenly between two players, who play $n$ tricks; the higher card wins a trick and leads the next.
+Let $\bar S_n$ be the leader's optimal score (tricks taken minus tricks lost), averaged over all $\binom{2n}{n}$ deals.
+W\"astlund (2005) gave a complete solution of the game, and in the preprint version of that paper proved that the player not on lead gains on average half a trick, i.e.\ $\bar S_n = -\tfrac12 + O(n^{-1/5})$.
+We give (i) a machine-checked proof in Lean~4 of W\"astlund's Theorems~8.1 and~9.1 and of $\bar S_n \to -\tfrac12$, starting from the minimax definition of the game;
+(ii) a different, purely combinatorial proof of the limit, based on rotations of the associated lattice bridge and the cycle lemma, which gives $|\bar S_n + \tfrac12| = O(n^{-1/4})$;
+(iii) exact values of $\bar S_n$ for $n \le 23$, computed by two independent methods; and
+(iv) numerical evidence for $\bar S_n = -\tfrac12 + \tfrac{1}{2\sqrt{\pi n}} + O(1/n)$.
+\end{abstract}
+
+\section{Introduction}
+
+Two players, West and East, each receive $n$ of the cards $1,\dots,2n$. Both see all cards. The player on lead plays a card, the other answers, the higher card wins the trick, and its winner leads to the next trick. The \emph{score} of a deal is the number of tricks taken by the player on lead at the first trick minus the number taken by the other player, under optimal play by both. Let $\Sbar$ be the average score over all $\binom{2n}{n}$ deals.
+
+The game goes back to Lasker~\cite{lasker}. Kahn, Lagarias and Witsenhausen~\cite{klw1,klw2,klw3} proved, among much else, that having the lead never helps and costs at most one trick. Hence $-\Sbar$ is exactly the fraction of deals in which the lead costs a trick. W\"astlund~\cite{w-ejc} gave a complete solution: an explicit integer $H$, computable in linear time, such that the leader's score is $H - \mathbf 1[n+H \text{ odd}]$. In the preprint version~\cite{w-pre} (\S11, not reproduced in the journal version) he also studied random deals: $H/\sqrt n$ has a limit law (Theorem~11.5), the ace is worth one trick, and (Theorem~11.12) the player not on lead takes on average $n/2 + 1/4 + O(n^{-1/5})$ tricks. Thus
+\[
+  \Sbar = -\tfrac12 + O(n^{-1/5}).
+\]
+This note does not claim the limit as a new result. Our contributions are:
+\begin{enumerate}
+\item A Lean~4/Mathlib formalization (about 16{,}000 lines) proving, for every $n$ and every deal, W\"astlund's Theorems~8.1 and~9.1, and the statement $\Sbar \to -\tfrac12$. The game is defined directly by its minimax recursion, so the formal statement assumes nothing about W\"astlund's theory (\S\ref{sec:lean}).
+\item A new proof of the limit by counting rotations of a lattice bridge, with an explicit error bound that gives $O(n^{-1/4})$ (\S\ref{sec:proof}).
+\item Exact values of $\Sbar$ for $n \le 23$ and a conjecture for the second-order term (\S\ref{sec:numerics}).
+\end{enumerate}
+Code, proofs and data are at \url{https://github.com/amuhak/one-suit-bridge/tree/v1.0}; file paths below are relative to that tree.
+
+\section{Setup and W\"astlund's theorem}\label{sec:setup}
+
+Let West be the leader, with cards $W_1 < \dots < W_n$, and East the follower, with $E_1 < \dots < E_n$. Following W\"astlund, let $A_{i,j} = +1$ if $W_i > E_j$ and $-1$ otherwise, and let $T_k = \sum_i A_{i,i+k}$ be the sum along the $k$-th diagonal ($|k| < n$). W\"astlund shows that $T_k$ has at most one zero and changes sign once. If $T_k = 0$ he sets $\underline H = \overline H = k$; otherwise $\underline H$ is the $k$ with $T_k > 0 > T_{k+1}$ and $\overline H = \underline H + 1$ (with the obvious conventions when one hand holds the $n$ top cards). He gives in Theorem~9.1 an explicit rule choosing $H \in \{\underline H, \overline H\}$. His Theorem~8.1 then gives, in our normalization,
+\begin{equation}\label{eq:w}
+  \text{score with West on lead} = H - \mathbf 1[n+H \text{ odd}], \qquad
+  \text{score with East on lead} = -H - \mathbf 1[n+H \text{ odd}].
+\end{equation}
+Swapping the two hands is a bijection on deals, so both scores have average $\Sbar$, and adding the two gives
+\begin{equation}\label{eq:L0}
+  \Sbar = -\P(n + H \text{ odd})
+\end{equation}
+for a uniformly random deal.
+
+\paragraph{Bridge encoding.} Read the cards upward and step $+1$ for an East card and $-1$ for a West card. This gives a uniform lattice bridge $X_0 = 0, X_1, \dots, X_{2n} = 0$. Let $m = \min X$ and $M = \max X$. Let $D_c$ be the number of down-steps from $c+1$ to $c$, $U_c$ the number of up-steps ending at $c$, and $L_c = U_c + D_c$ the number of visits to $c$. Since the bridge is closed, $U_c = D_{c-1}$. A direct count gives $T_k = 2\sum_{c\ge k} D_c - n + k$. Extending this formula to all $k$, $T$ is strictly decreasing on $[m,M]$ with $T_m \ge 0 \ge T_M$, because $T_{k+1} - T_k = 1 - 2D_k$. Define the \emph{median level}
+\[
+  \Hm = \max\{k \in [m,M] : T_k \ge 0\};
+\]
+then $\Hm = \underline H$ on every deal. Roughly, $\Hm$ is the level that splits the bridge's occupation time in half, and $D_\Hm$ is the walk's local time there.
+
+\section{A combinatorial proof that $\Sbar \to -1/2$}\label{sec:proof}
+
+Full details are in \texttt{proof/limit.md} and \texttt{proof/L6.md} of the repository; here are the steps.
+
+\paragraph{Decomposition.} Let $a = \mathbf 1[\text{West holds card } 2n]$, let $Z = \{T_k = 0 \text{ for some } k\in[m,M]\}$, and let $\mathrm{Exc}$ be the set of deals outside $Z$ where Theorem~9.1's exceptional branch applies. Outside $Z \cup \mathrm{Exc}$, Theorem~9.1 gives $H = \Hm + a$. On $Z$, $H = \Hm \equiv n$. On $\mathrm{Exc}$, the corner entries of $A$ force $|T_k| \in \{1,2\}$ at the relevant diagonal. Writing $g = \mathbf 1[n + \Hm + a \text{ odd}]$, this yields the exact identity
+\begin{equation}\label{eq:star}
+  \tfrac12 - \P(n+H\text{ odd}) = \tfrac12 \E(-1)^{n+\Hm+a} + \P(Z, a=1) + \bigl(\P(\mathrm{Exc}, g=1) - \P(\mathrm{Exc}, g=0)\bigr).
+\end{equation}
+Let $\mathrm{NZ} = \{\exists k \in [m,M] : |T_k| \le 2\} \supseteq Z \cup \mathrm{Exc}$. Then $|\Sbar + \tfrac12| \le \tfrac12|\E(-1)^{n+\Hm+a}| + \P(\mathrm{NZ})$.
+
+\paragraph{Rotations.} For $1 \le r \le 2n$, rotating the step sequence to start after step $r$ is a bijection on deals. It shifts all levels by $c = X_r$, so $T^{\mathrm{rot}}_k = T_{k+c} - c$ and $\Hm(\mathrm{rot}) = G(c) - c$, where $G(c) = \max\{j \in [m,M] : T_j \ge c\}$. As $c$ increases, $V(c) = T_{G(c)} - c$ is a sawtooth: on each \emph{tooth} $(T_{j+1}, T_j]$, of length $2D_j - 1$, it runs from $2D_j-2$ down to $0$. Averaging any statistic over the $2n$ rotations of each deal gives, for example,
+\[
+  \E(-1)^{n+\Hm+a} = \E\Bigl[\tfrac{1}{2n}\sum_c (-1)^{V(c)}(D_{c-1} - D_c)\Bigr].
+\]
+
+\begin{lemma}[generic term]\label{lem:gen}
+$\tfrac12|\E(-1)^{n+\Hm+a}| \le \delta_n/2$, where
+\[ \delta_n = \tfrac1{2n}\E\textstyle\sum_c|D_{c-1}-D_c| \le (\pi/2)^{1/4} n^{-1/4}(1+o(1)). \]
+\end{lemma}
+\begin{proof}[Sketch]
+$D_{c-1} - D_c = U_c - D_c$ is a sum of $L_c$ signs, one per visit to $c$. Reflecting the walk between two consecutive visits to $c$ flips one sign and is an involution on deals, so the signs after the first are fair and independent given the visit times. Hence $\E|U_c - D_c| \le \E[\mathbf 1(L_c\ge1)(1+\sqrt{L_c})]$. Summing over the at most $R + 2$ levels in $[m, M+1]$ with Cauchy--Schwarz ($\sum_c L_c = 2n$) and using $\E R \le \sqrt{2\pi n}$ (reflection principle) gives the bound.
+\end{proof}
+
+\begin{lemma}[near-zero cases]\label{lem:nz}
+$\P(\mathrm{NZ}) \le 5\,\E\bigl[\tfrac{1}{2D_\Hm - 1}; \Hm < M\bigr] + 10\,\delta_n + 1/\tbinom{2n}{n}$.
+\end{lemma}
+\begin{proof}[Sketch]
+A rotation to level $c$ lies in $\mathrm{NZ}$ only when $V(c) \in \{0,1,2\}$ or $V(c) \ge 2D_j - 3$: at most $5$ values of $c$ per tooth. Weighting each tooth by the visits $L_c$ and comparing $L$ with its average over the tooth (total variation $\sum_c|L_c - L_{c-1}| \le 2\sum_c|D_c-D_{c-1}|$) gives the first two terms. The last term is the single deal in which West holds the $n$ top cards.
+\end{proof}
+
+\begin{lemma}[local time at the median]\label{lem:L6}
+For integers $n\ge 2$, $K \ge 1$, $\rho \ge 0$ with $\rho + 3K < n+2$,
+\[
+  \P(D_\Hm \le K) \le \frac{1}{\binom{2n}{n}} + 2e^{-(\rho+1)^2/(2n)} + \frac{2K(K+1)(\rho + 2K - 1)\,n^{3/2}}{(n-\rho-3K+2)^3}.
+\]
+In particular $D_\Hm \to \infty$ in probability. Moreover $\E[\frac{1}{2D_\Hm - 1};\Hm<M] \le 61/\sqrt n$ for $n \ge 400$.
+\end{lemma}
+\begin{proof}[Sketch]
+Rotating each deal so that it starts on the edge $\{\Hm, \Hm+1\}$ maps the deals with $D_\Hm = d$ exactly $d$-to-$1$ onto pairs $(w,s)$, where $w$ is a walk that crosses the edge $\{0,1\}$ exactly $d$ times and $s$ is a starting time satisfying a window condition. Cutting $w$ at those crossings writes it as $2d$ Dyck paths, which the cycle lemma counts: there are $\frac{k}{2j+k}\binom{2j+k}{j}$ $k$-tuples of Dyck paths of total semilength $j$. Standard central-binomial bounds then give the first statement. Counting the starting times $s$ exactly instead of bounding them by $2n$ gives the second (\texttt{L6.md}, Theorem~C).
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For every $n$,
+$|\Sbar + \tfrac12| \le 5\,\E[\frac{1}{2D_\Hm-1};\Hm<M] + 10.5\,\delta_n + 1/\binom{2n}{n}$.
+Hence $\Sbar \to -\frac12$, and $|\Sbar + \tfrac12| = O(n^{-1/4})$.
+\end{theorem}
+\begin{proof}
+Combine \eqref{eq:star} with Lemmas~\ref{lem:gen} and~\ref{lem:nz}. The expectation tends to $0$ by Lemma~\ref{lem:L6} and bounded convergence, or is $O(n^{-1/2})$ by its last statement, and $\delta_n = O(n^{-1/4})$.
+\end{proof}
+
+\begin{remark}
+The bottleneck in the rate is $\delta_n$, which really is of order $n^{-1/4}$ (numerically $\delta_n \approx 0.69\,n^{-1/4}$). The generic term itself is much smaller, about $(-1)^{n+1}/(4n)$, because of cancellation within each tooth. This suggests that the true error is $O(n^{-1/2})$, as the conjecture in \S\ref{sec:numerics} predicts.
+\end{remark}
+
+\section{The Lean formalization}\label{sec:lean}
+
+The formalization uses Lean~4.36 and Mathlib~v4.36.0. It contains no \texttt{sorry}, no \texttt{axiom} and no \texttt{native\_decide}; \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The game value \texttt{V n L R} is the plain minimax recursion over every lead and reply, and \texttt{dealSum n} sums it over all deals. The main statements are:
+\begin{itemize}
+\item \texttt{W91.wastlundHyp}: for every $n$ and every deal, both values in \eqref{eq:w} hold, with $H$ defined by W\"astlund's rule (\texttt{Whist/W91/}, about 4{,}900 lines). The proof inducts on $n$ and handles every reply directly, so W\"astlund's game-level Lemma~9.3 is not needed. Two subcases of his Case~IV are proved by a different route.
+\item \texttt{Whist.Limit.limit\_half}:
+\begin{verbatim}
+Tendsto (fun n : Nat => (dealSum n : Real) / ((2*n).choose n))
+  atTop (nhds (-1/2))
+\end{verbatim}
+(\texttt{Whist/Limit/}, about 3{,}200 lines). It follows \S\ref{sec:proof}, with three changes that keep everything finite counting: Lemma~\ref{lem:gen}'s second moment comes from the exact identity
+\[ \textstyle\sum_{\text{deals}}(U_c-D_c)^2 = \sum_{\text{deals}} L_c; \]
+the tail of the range comes from a reflection injection with $\binom{2n}{n+h}(n+h^2) \le n\binom{2n}{n}$; and Lemma~\ref{lem:L6} uses only the cycle-lemma upper bound together with $\binom{N}{j}^2(N+1) \le 4^N$. The rate $O(n^{-1/4})$ is \emph{not} formalized.
+\item Also formalized: the rest of W\"astlund's paper (Greedy Whist, the five-card game, the normal strategy, holding up, and the linear-time algorithm), the Kahn--Lagarias--Witsenhausen lead lemma, \eqref{eq:L0}, the decomposition \eqref{eq:star}, and the value of interlaced hands.
+\end{itemize}
+
+\section{Exact values and a conjecture}\label{sec:numerics}
+
+Table~\ref{tab:exact} lists $\Sbar$ for $n \le 23$. The values were computed by running W\"astlund's linear-time rule on every deal (CPU and CUDA) and, independently, by dynamic programming over positions without using his theory. All totals agree, and $-\binom{2n}{n}\Sbar$ equals the number of deals in which the lead costs a trick. The sequence of these counts does not appear in the OEIS.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$n$ & $\binom{2n}{n}$ & $-\binom{2n}{n}\Sbar$ & $\Sbar$ & $n$ & $\binom{2n}{n}$ & $-\binom{2n}{n}\Sbar$ & $\Sbar$\\
+\midrule
+1 & 2 & 0 & $0.000000$ & 13 & 10{,}400{,}600 & 4{,}059{,}926 & $-0.390355$ \\
+2 & 6 & 2 & $-0.333333$ & 14 & 40{,}116{,}600 & 16{,}609{,}712 & $-0.414036$ \\
+3 & 20 & 4 & $-0.200000$ & 15 & 155{,}117{,}520 & 62{,}118{,}202 & $-0.400459$ \\
+4 & 70 & 24 & $-0.342857$ & 16 & 601{,}080{,}390 & 252{,}572{,}882 & $-0.420198$ \\
+5 & 252 & 72 & $-0.285714$ & 17 & 2{,}333{,}606{,}220 & 953{,}081{,}530 & $-0.408416$ \\
+6 & 924 & 338 & $-0.365801$ & 18 & 9{,}075{,}135{,}300 & 3{,}859{,}404{,}860 & $-0.425272$ \\
+7 & 3{,}432 & 1{,}136 & $-0.331002$ & 19 & 35{,}345{,}263{,}800 & 14{,}663{,}588{,}628 & $-0.414867$ \\
+8 & 12{,}870 & 4{,}936 & $-0.383528$ & 20 & 137{,}846{,}528{,}820 & 59{,}209{,}897{,}818 & $-0.429535$ \\
+9 & 48{,}620 & 17{,}432 & $-0.358536$ & 21 & 538{,}257{,}874{,}440 & 226{,}186{,}736{,}860 & $-0.420220$ \\
+10 & 184{,}756 & 73{,}264 & $-0.396545$ & 22 & 2{,}104{,}098{,}963{,}720 & 911{,}443{,}374{,}172 & $-0.433175$ \\
+11 & 705{,}432 & 265{,}968 & $-0.377029$ & 23 & 8{,}233{,}430{,}727{,}600 & 3{,}497{,}108{,}971{,}980 & $-0.424745$ \\
+12 & 2{,}704{,}156 & 1{,}098{,}884 & $-0.406369$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Exact average score. Even $n$ is worse for the leader than the neighbouring odd values.}\label{tab:exact}
+\end{table}
+
+\begin{conjecture}
+$\Sbar = -\frac12 + \frac{1}{2\sqrt{\pi n}} + O(1/n)$.
+\end{conjecture}
+Heuristically, within a tooth of length $2D_\Hm - 1$ the zero case removes one cost per tooth and the other terms cancel, so $\tfrac12 + \Sbar \approx \E[1/(2(2D_\Hm - 1))]$. The rescaled local time $D_\Hm/\sqrt{n/2}$ appears to have the $\chi_3$ law: its first three Monte Carlo moments are within $0.3\%$ of those of $\chi_3$ at $n = 10^4$, and the law is consistent with Jeulin's theorem via the Vervaat transform, although we have not proved it. This gives $1/(2\sqrt{\pi n})$. A weighted fit of rotation-averaged Monte Carlo estimates for $50 \le n \le 10^4$ gives the coefficient $0.2815 \pm 0.0008$, against $1/(2\sqrt\pi) = 0.28209$. The even/odd alternation in Table~\ref{tab:exact} is an $O(1/n)$ effect, mostly from the generic term $\approx (-1)^{n+1}/(4n)$.
+
+\section*{Use of AI}
+The proofs in \S\ref{sec:proof}, the Lean formalization, the solvers and this note were produced by an AI system (Anthropic's Claude, via Claude Code) under the author's direction; the author ran the large computations and checked the results. The Lean proofs are checked by Lean's kernel. The written proofs were each reviewed by an independent AI referee pass (\texttt{proof/reviews/} in the repository) and checked numerically against full enumeration for $n \le 17$. W\"astlund's preprint~\cite{w-pre} was found only after the limit had been proved and formalized.
+
+\begin{thebibliography}{9}
+\bibitem{klw1} J.~Kahn, J.~C.~Lagarias, H.~S.~Witsenhausen, Single-suit two-person card play, \emph{Internat.\ J.\ Game Theory} 16 (1987) 291--320.
+\bibitem{klw2} J.~Kahn, J.~C.~Lagarias, H.~S.~Witsenhausen, Single-suit two-person card play II: Dominance, \emph{Order} 5 (1988) 45--60.
+\bibitem{klw3} J.~Kahn, J.~C.~Lagarias, H.~S.~Witsenhausen, Single-suit two-person card play III: The mis\`ere game, \emph{SIAM J.\ Discrete Math.} 2 (1989) 329--343.
+\bibitem{lasker} E.~Lasker, \emph{Encyclopedia of Games, Vol.~I: Card Strategy}, E.~P.~Dutton, New York, 1929.
+\bibitem{w-ejc} J.~W\"astlund, A solution of two-person single-suit whist, \emph{Electron.\ J.\ Combin.} 12 (2005) \#R43, \href{https://doi.org/10.37236/1940}{doi:10.37236/1940}.
+\bibitem{w-pre} J.~W\"astlund, A solution of two-person single-suit whist, preprint, \emph{Link\"oping Studies in Mathematics} No.~3 (2005).
+\end{thebibliography}
+
+\end{document}
