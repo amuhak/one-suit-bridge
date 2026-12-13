@@ -1,6 +1,8 @@
-# One-suit bridge: the average score tends to −1/2
+# One-suit bridge: a Lean proof that the average score tends to −1/2
 
 Two players split the cards 1…2n, n each. The leader plays a card, the other player answers, and the higher card wins the trick and leads next. The score is the leader's tricks minus the follower's tricks under optimal play. This repo computes and proves facts about **S̄ₙ**, the average score over all C(2n, n) deals.
+
+S̄ₙ → −1/2 is not new: Wästlund proved it with error O(n^(−1/5)) (Theorem 11.12 of the [2005 preprint](http://web.archive.org/web/20061003175743/http://www.ep.liu.se/ea/lsm/2005/003/), *Linköping Studies in Mathematics* No. 3; the asymptotics section is not in the journal version).
 
 ## Results
 
@@ -13,8 +15,8 @@ Two players split the cards 1…2n, n each. The leader plays a card, the other p
 | Interlaced hands (part (e)): evens leading score 1 for odd n and 0 for even n; odds leading score 2 less | Proved in Lean for all n | `lean/Whist/Interlaced.lean` |
 | Exact S̄ₙ for n ≤ 23 (8.2 × 10¹² deals at n = 23) | Computed two independent ways; all totals agree | `enumerate/`, `dp-solver/`, `results/` |
 | 𝐇 = Wästlund's H̲, the path encoding, and the decomposition (★) behind the limit proof | Proved in Lean for all n, including S̄ₙ = −#{n+H odd}/C(2n,n) | `lean/Whist/{Bridge,Median,Decomposition}.lean` |
-| **S̄ₙ → −1/2** | Proved in Lean (`Whist.Limit.limit_half`) | `lean/Whist/Limit/`, `proof/limit.md`, `proof/L6.md` |
-| \|S̄ₙ + ½\| = O(n^(−1/4)) | Proved on paper | `proof/limit.md`, `proof/L6.md` |
+| **S̄ₙ → −1/2** (Wästlund 2005, Thm 11.12) | Proved in Lean (`Whist.Limit.limit_half`), by a different argument | `lean/Whist/Limit/`, `proof/limit.md`, `proof/L6.md` |
+| \|S̄ₙ + ½\| = O(n^(−1/4)), improving Wästlund's O(n^(−1/5)) | Proved on paper | `proof/limit.md`, `proof/L6.md` |
 | S̄ₙ = −1/2 + 1/(2√(πn)) + O(1/n) | Conjecture; numerics agree to 3 digits | `proof/limit.md` §8–9 |
 
 Wästlund's theorems are reproved in Lean (`lean/Whist/W91/`): J. Wästlund, *A solution of two-person single-suit whist*, Electron. J. Combin. 12 (2005) #R43, [doi:10.37236/1940](https://doi.org/10.37236/1940). We checked them against brute-force minimax on every deal with n ≤ 10.

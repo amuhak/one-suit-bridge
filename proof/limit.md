@@ -1,5 +1,7 @@
 # Two-person single-suit whist: the average score tends to −1/2
 
+Prior work: Wästlund proved S̄_n → −1/2 with error O(n^{−1/5}) (*A solution of two-person single-suit whist*, preprint, Linköping Studies in Mathematics No. 3, 2005, Theorem 11.12; not in the EJC version). The argument below is independent and gives O(n^{−1/4}).
+
 **Theorem.** S̄_n → −1/2. More precisely, for every n,
 
   |S̄_n + 1/2| ≤ 5·E[1/(2D_𝐇 − 1); 𝐇 < M] + 10.5·δ_n + 1/C(2n,n),  with δ_n ≤ (π/2)^{1/4} n^{−1/4} (1 + o(1)),
